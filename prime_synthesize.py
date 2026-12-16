@@ -34,16 +34,6 @@ def load_sample(path):
     
     return text, strokes
 
-  
-
-  '''
-  for s in sample["strokes"]:
-
-    temp = np.array(s, dtype = float)[:, :2]
-    strokes.append(temp)
-
-  #strokes = [np.array(s, dtype = float)[:, :2] for s in sample["strokes"] if len(s)]'''
-  return text, strokes
 
 
 def smooth(stroke):
