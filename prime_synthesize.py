@@ -27,7 +27,7 @@ def load_sample(path):
         text += entry["text"]
         for s in entry["strokes"]:
             temp = np.array(s, dtype = float)[:, :2]
-            strokes = np.append(list(temp))
+            strokes.append(list(temp))
     
     if len(strokes)==0:
         raise SystemExit(f"No strokes found in {path}")
@@ -38,7 +38,7 @@ def load_sample(path):
 
 def smooth(stroke):
     """Light 3-point average to remove mouse/touch jitter; endpoints are kept."""
-    print(stroke)
+    #print(stroke)
     if len(stroke) < 3:
         return stroke
     out = stroke.copy()
@@ -60,7 +60,7 @@ def resample(stroke, spacing):
 
 def preprocess(strokes, text, size):
     """Canvas pixels -> (x, y, end_of_stroke) offsets on the model's scale."""
-    #strokes = [smooth(s) for s in strokes]
+    strokes = [smooth(s) for s in strokes]
     ink = sum(np.linalg.norm(np.diff(s, axis=0), axis=1).sum() for s in strokes)
     if ink == 0:
         raise SystemExit("The sample contains only dots.")
