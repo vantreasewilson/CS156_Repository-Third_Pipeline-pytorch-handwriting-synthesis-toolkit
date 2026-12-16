@@ -114,7 +114,7 @@ class HandwritingCollector:
 
     sample_data = {
         "label": label,
-        "canvas_size":,
+        "canvas_size":[400,400],
         "strokes": self.strokes,
     }
 
