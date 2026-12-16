@@ -21,13 +21,13 @@ def load_sample(path):
     with open(path) as f:
         sample = json.load(f)
     
-    strokes = np.array([])
+    strokes = []
     text = ""
     for entry in sample:
         text += entry["text"]
         for s in entry["strokes"]:
             temp = np.array(s, dtype = float)[:, :2]
-            strokes = np.append(strokes, temp)
+            strokes = np.append(temp)
     
     if len(strokes)==0:
         raise SystemExit(f"No strokes found in {path}")
