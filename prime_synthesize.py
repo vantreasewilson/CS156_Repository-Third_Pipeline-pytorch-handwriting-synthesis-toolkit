@@ -38,6 +38,7 @@ def load_sample(path):
 
 def smooth(stroke):
     """Light 3-point average to remove mouse/touch jitter; endpoints are kept."""
+    print(stroke)
     if len(stroke) < 3:
         return stroke
     out = stroke.copy()
