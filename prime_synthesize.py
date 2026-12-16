@@ -20,10 +20,30 @@ def load_sample(path):
                          "Record a sample with capture_handwriting.py instead.")
     with open(path) as f:
         sample = json.load(f)
-    strokes = [np.array(s, dtype=float)[:, :2] for s in sample["strokes"] if len(s)]
+    
+    strokes = np.array([])
+    text = ""
+        for entry in sample:
+            text += entry["text"]
+            for s in entry["strokes"]:
+                temp = np.array(s, dtype = float)[:, :2]
+                strokes = np.append(strokes, temp)
+    
     if not strokes:
         raise SystemExit(f"No strokes found in {path}")
-    return sample.get("text"), strokes
+    
+    return text, strokes
+
+  
+
+  '''
+  for s in sample["strokes"]:
+
+    temp = np.array(s, dtype = float)[:, :2]
+    strokes.append(temp)
+
+  #strokes = [np.array(s, dtype = float)[:, :2] for s in sample["strokes"] if len(s)]'''
+  return text, strokes
 
 
 def smooth(stroke):
