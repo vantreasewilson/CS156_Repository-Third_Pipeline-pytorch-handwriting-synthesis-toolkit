@@ -29,7 +29,7 @@ def load_sample(path):
             temp = np.array(s, dtype = float)[:, :2]
             strokes = np.append(strokes, temp)
     
-    if not strokes:
+    if len(strokes)==0:
         raise SystemExit(f"No strokes found in {path}")
     
     return text, strokes
