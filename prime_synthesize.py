@@ -60,7 +60,7 @@ def resample(stroke, spacing):
 
 def preprocess(strokes, text, size):
     """Canvas pixels -> (x, y, end_of_stroke) offsets on the model's scale."""
-    strokes = [smooth(s) for s in strokes]
+    #strokes = [smooth(s) for s in strokes]
     ink = sum(np.linalg.norm(np.diff(s, axis=0), axis=1).sum() for s in strokes)
     if ink == 0:
         raise SystemExit("The sample contains only dots.")
